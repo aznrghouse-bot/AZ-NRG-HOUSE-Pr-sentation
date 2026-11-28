@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AZ NRG HOUSE — Présentation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident, athletic, factual — a club director walking a guest through the building.
+   IDEA: the illuminated BACKLIGHT LED panel — black fields, gold slash cuts, lit edges.
+   PICTURE: the real facility photos, framed with cut corners, carry every slide.
+   COLOUR and TYPE: brand black, signal gold, logo silver; Barlow Condensed for titles, Barlow for text.
+   LAYOUT: fixed 16:9 stage scaled to the window, controls outside it, audience lens on top. */
+:root{color-scheme:dark;--bg:#070708;--s1:#111113;--s2:#18181b;--line:#2b2b30;--ink:#f3f0e8;--mute:#a7a39a;--gold:#f4b40f;--gold2:#e9c56a;--org:#ff7a1a;--sil:#c9ced6;--aud:var(--gold)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow:hidden}
+body[data-aud=mgmt]{--aud:var(--gold)}body[data-aud=spon]{--aud:var(--org)}body[data-aud=inv]{--aud:var(--sil)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.app{display:grid;grid-template-rows:auto 1fr auto;height:100vh;height:100dvh}
+/* top bar */
+.top{display:flex;align-items:center;gap:14px;padding:8px 16px;border-bottom:1px solid var(--line);background:#0b0b0d;flex-wrap:wrap}
+.top img{height:30px;width:auto}
+.top .nm{font:700 18px 'Barlow Condensed';letter-spacing:.02em;white-space:nowrap}
+.aud{display:flex;gap:4px;margin-left:auto;background:var(--s1);border:1px solid var(--line);border-radius:999px;padding:3px;overflow-x:auto;max-width:100%}
+.aud button{border:0;background:none;padding:8px 14px;border-radius:999px;font-weight:600;font-size:14px;white-space:nowrap;min-height:36px;color:var(--mute)}
+.aud button .d{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;vertical-align:1px}
+.aud button[aria-pressed=true]{background:var(--ink);color:#111}
+.tb{border:1px solid var(--line);background:var(--s1);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:600;min-height:38px;white-space:nowrap}
+.tb[aria-pressed=true]{border-color:var(--aud);color:var(--aud)}
+/* viewport and stage */
+.vp{position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#151517,#050506)}
+.stage{position:absolute;left:50%;top:50%;transition:left .35s ease,transform .35s ease;width:1600px;height:900px;transform-origin:50% 50%;background:#0a0a0b;box-shadow:0 30px 80px #000c;overflow:hidden}
+.slide{position:absolute;inset:0;padding:70px 88px 60px;display:flex;flex-direction:column;gap:26px;opacity:0;visibility:hidden;transform:translateX(30px);transition:opacity .45s ease,transform .45s ease,visibility 0s .45s}
+.slide.on{opacity:1;visibility:visible;transform:none;transition:opacity .45s ease,transform .45s ease}
+.slide.back{transform:translateX(-30px)}
+.slide::before,.slide::after{content:"";position:absolute;width:300px;height:30px;background:var(--gold);transform:skewX(-45deg);z-index:3;pointer-events:none}
+.slide::before{top:0;left:-70px;box-shadow:330px 0 0 -10px #f4b40f55}
+.slide::after{bottom:0;right:-70px;height:16px}
+.k{font:600 22px Barlow;color:var(--gold);margin:0}
+h1,h2,h3{font-family:'Barlow Condensed',sans-serif;margin:0;line-height:1.02;text-wrap:balance}
+h2{font-size:68px;font-weight:800;text-transform:uppercase}
+h3{font-size:30px;font-weight:700;text-transform:uppercase}
+p{margin:0}
+.lede{font-size:24px;line-height:1.45;color:#dcd8cf;max-width:46ch}
+.t{font-size:20px;line-height:1.5;color:#cfcbc2}
+.small{font-size:17px;color:var(--mute)}
+.p{white-space:nowrap;font-variant-numeric:tabular-nums}
+.hd{display:flex;align-items:flex-end;justify-content:space-between;gap:30px}
+.hd>div:not(.seg){display:flex;flex-direction:column;gap:10px}
+.row{display:flex;gap:24px}
+.grow{flex:1}
+.cut{clip-path:polygon(0 0,calc(100% - 34px) 0,100% 34px,100% 100%,34px 100%,0 calc(100% - 34px))}
+.ph{position:relative;overflow:hidden;background:var(--s2)}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph figcaption{position:absolute;left:0;bottom:0;padding:26px 18px 12px 40px;font:600 17px Barlow;background:linear-gradient(transparent,#000d);width:100%}
+.card{background:var(--s1);border:1px solid var(--line);padding:22px 24px;position:relative}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{border:1px solid #3a3a40;padding:7px 16px;border-radius:999px;font-weight:600;font-size:18px;white-space:nowrap}
+.chip.g{background:var(--gold);color:#111;border-color:var(--gold)}
+.num{font:800 64px/1 'Barlow Condensed';color:var(--gold);white-space:nowrap}
+.ck{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.ck li{padding-left:34px;position:relative;font-size:20px;color:#dcd8cf}
+.ck li::before{content:"";position:absolute;left:0;top:7px;width:16px;height:16px;background:var(--gold);clip-path:polygon(0 50%,35% 85%,100% 10%,100% 32%,35% 100%,0 68%)}
+/* audience highlight */
+[data-hl]{position:relative;transition:box-shadow .3s,outline-color .3s;outline:2px solid transparent;outline-offset:4px}
+body[data-aud=mgmt] [data-hl~=mgmt],body[data-aud=spon] [data-hl~=spon],body[data-aud=inv] [data-hl~=inv]{outline-color:var(--aud);box-shadow:0 0 0 8px color-mix(in srgb,var(--aud) 14%,transparent)}
+.tag{position:absolute;top:-14px;right:16px;background:var(--aud);color:#111;font:700 14px Barlow;padding:3px 10px;display:none;white-space:nowrap}
+body[data-aud=mgmt] [data-hl~=mgmt]>.tag,body[data-aud=spon] [data-hl~=spon]>.tag,body[data-aud=inv] [data-hl~=inv]>.tag{display:block}
+.rel{position:absolute;top:30px;right:88px;font:600 16px Barlow;padding:6px 14px;border:1px solid var(--aud);color:var(--aud);display:none;z-index:4}
+body:not([data-aud=all]) .rel{display:block}
+/* segmented tabs */
+.seg{display:inline-flex;background:var(--s1);border:1px solid var(--line);padding:4px;gap:4px}
+.seg button{border:0;background:none;padding:10px 20px;font-weight:600;font-size:19px;color:var(--mute);min-height:46px;white-space:nowrap}
+.seg button[aria-selected=true]{background:var(--gold);color:#111}
+[data-pane]{display:none}[data-pane].on{display:flex}
+/* cover */
+.cover{padding:0;justify-content:center}
+.cover .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cover .sh{position:absolute;inset:0;background:linear-gradient(90deg,#070708 0%,#070708ee 38%,#07070866 70%,#07070822)}
+.cov{position:relative;z-index:2;padding:0 110px;display:flex;flex-direction:column;gap:26px;max-width:900px}
+.cov img{width:300px}
+.cov h1{font-size:96px;font-weight:800;text-transform:uppercase;line-height:.95}
+.cov .loc{font-size:19px;color:var(--mute)}
+/* bottom bar */
+.bot{display:flex;align-items:center;gap:14px;padding:10px 16px;border-top:1px solid var(--line);background:#0b0b0d}
+.nav{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--s1);display:grid;place-items:center;flex:none}
+.nav svg{width:20px;height:20px}
+.prog{flex:1;display:flex;gap:4px;align-items:center;height:46px}
+.prog button{flex:1;height:8px;border:0;background:#2a2a2f;padding:0;position:relative;transition:background .3s,height .3s}
+.prog button::after{content:"";position:absolute;inset:-18px 0}
+.prog button.done{background:#6d6a62}
+.prog button.cur{background:var(--gold);height:12px}
+body:not([data-aud=all]) .prog button.r{background:color-mix(in srgb,var(--aud) 45%,#2a2a2f)}
+body:not([data-aud=all]) .prog button.r.cur{background:var(--aud)}
+body:not([data-aud=all]) .prog button:not(.r){opacity:.35}
+.cnt{font:700 20px 'Barlow Condensed';white-space:nowrap;min-width:64px;text-align:center;font-variant-numeric:tabular-nums}
+.ttl{font-size:14px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:220px}
+/* notes drawer */
+.drawer{position:absolute;top:12px;right:12px;bottom:12px;width:min(370px,calc(100% - 24px));background:#0e0e10f2;border:1px solid var(--line);border-top:4px solid var(--aud);padding:20px 22px;transform:translateX(110%);transition:transform .35s ease;z-index:20;overflow:auto;backdrop-filter:blur(6px)}
+.drawer.open{transform:none}
+.drawer h4{margin:0 0 4px;font:700 22px 'Barlow Condensed';text-transform:uppercase;color:var(--aud)}
+.drawer .st{font-size:14px;color:var(--mute);margin-bottom:14px}
+.drawer ul{margin:0;padding:0;list-style:none;display:grid;gap:12px}
+.drawer li{padding:12px 14px;background:var(--s1);border-left:3px solid var(--aud);font-size:15px;line-height:1.45}
+.drawer .x{position:absolute;top:10px;right:10px;width:40px;height:40px;border:0;background:none;font-size:22px}
+.drawer .ctx{font-size:15px;color:var(--mute);line-height:1.5}
+/* plan overlay */
+.plan{position:absolute;inset:0;background:#070708f5;z-index:30;padding:28px;overflow:auto;display:none}
+.plan.open{display:block}
+.plan .g{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;max-width:1200px;margin:0 auto}
+.plan button{text-align:left;background:var(--s1);border:1px solid var(--line);padding:14px 16px;min-height:88px;display:flex;flex-direction:column;gap:8px}
+.plan button b{font:700 20px 'Barlow Condensed';text-transform:uppercase}
+.plan button.cur{border-color:var(--gold)}
+.plan .n{font-size:13px;color:var(--mute)}
+.dots{display:flex;gap:6px}.dots i{width:9px;height:9px;border-radius:50%}
+.plan .h{display:flex;justify-content:space-between;align-items:center;max-width:1200px;margin:0 auto 18px}
+.plan h3{font-size:28px}
+@media(max-width:760px){.top .nm,.ttl,.hide-s{display:none}.aud{margin-left:0;order:3;width:100%}.top{gap:8px}}
+@media(prefers-reduced-motion:reduce){.slide,.drawer{transition:none!important}}
+.stats .card{padding:16px 18px}.stats .num{font-size:52px}.stats .small{font-size:16px;line-height:1.35;margin-top:4px}
+.fm img{width:100%;height:88px;object-fit:cover;display:block}
+</style>
+</head>
+<body data-aud="all">
+<div class="app">
+<header class="top">
+  <img src="img/logo-white.png" alt="AZ NRG HOUSE">
+  <span class="nm">Présentation du complexe</span>
+  <div class="aud" role="group" aria-label="Vue par audience">
+    <button data-a="all" aria-pressed="true"><span class="d" style="background:#f3f0e8"></span>Vue d'ensemble</button>
+    <button data-a="mgmt" aria-pressed="false"><span class="d" style="background:var(--gold)"></span>Direction</button>
+    <button data-a="spon" aria-pressed="false"><span class="d" style="background:var(--org)"></span>Sponsors &amp; annonceurs</button>
+    <button data-a="inv" aria-pressed="false"><span class="d" style="background:var(--sil)"></span>Investisseurs</button>
+  </div>
+  <button class="tb" id="focusBtn" aria-pressed="false" title="Ne parcourir que les slides de l'audience choisie">Parcours ciblé</button>
+  <button class="tb" id="notesBtn" aria-pressed="false" title="Points clés (N)">Points clés</button>
+  <button class="tb hide-s" id="planBtn" title="Plan (G)">Plan</button>
+</header>
+
+<main class="vp" id="vp">
+<div class="stage" id="stage">
+
+<!-- 1 COUVERTURE -->
+<section class="slide cover on" data-id="couverture" data-aud="mgmt spon inv" data-title="Couverture">
+  <img class="bg" src="img/moody-gym.jpg" alt="">
+  <div class="sh"></div>
+  <div class="cov">
+    <img src="img/logo-color.png" alt="AZ NRG HOUSE">
+    <h1>Complexe sportif multidisciplinaire</h1>
+    <p class="lede">Fitness, arts martiaux, natation et kinésithérapie réunis sur un même site, avec des espaces dédiés aux hommes et aux femmes.</p>
+    <div class="chips"><span class="chip g">GYM</span><span class="chip">Salle omnisports</span><span class="chip">Bassins semi-olympiques</span><span class="chip">Kinésithérapie</span></div>
+    <p class="loc">Al-Barki, Grand Oran · Dossier de présentation 2026</p>
+  </div>
+</section>
+
+<!-- 2 COMPLEXE -->
+<section class="slide" data-id="complexe" data-aud="mgmt spon inv" data-title="Le complexe en un coup d'œil">
+  <div class="row grow" style="gap:48px">
+    <div style="width:640px;display:flex;flex-direction:column;gap:20px">
+      <p class="k">Vue d'ensemble</p>
+      <h2>Un complexe, quatre pôles d'activité</h2>
+      <p class="t">Un site unique qui couvre l'entraînement, le combat, l'aquatique et la santé, avec une séparation hommes / femmes sur la GYM et les bassins.</p>
+      <div class="stats" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:6px">
+        <div class="card" data-hl="inv"><span class="tag">Différenciation</span><div class="num">2</div><p class="small">salles GYM : hommes / femmes</p></div>
+        <div class="card" data-hl="inv"><span class="tag">Différenciation</span><div class="num">2</div><p class="small">bassins semi-olympiques : hommes / femmes</p></div>
+        <div class="card"><div class="num">1</div><p class="small">salle omnisports : combat et cours collectifs</p></div>
+        <div class="card"><div class="num">1</div><p class="small">espace kinésithérapie et rééducation</p></div>
+        <div class="card" data-hl="mgmt"><span class="tag">Organisation</span><div class="num">17</div><p class="small">membres d'équipe : direction, coachs, kinés, accueil</p></div>
+        <div class="card" data-hl="spon"><span class="tag">Fréquentation</span><div class="num">7/7</div><p class="small">accès illimité sur les formules Master</p></div>
+      </div>
+    </div>
+    <div class="grow" style="display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:14px">
+      <button class="ph cut jump" data-to="gym" style="border:0;padding:0"><img src="img/gym-floor.jpg" alt=""><figcaption>GYM →</figcaption></button>
+      <button class="ph cut jump" data-to="omnisports" style="border:0;padding:0"><img src="img/training-hall.jpg" alt=""><figcaption>Salle omnisports →</figcaption></button>
+      <button class="ph cut jump" data-to="bassins" style="border:0;padding:0"><img src="img/pool-main.jpg" alt=""><figcaption>Bassins semi-olympiques →</figcaption></button>
+      <button class="ph cut jump" data-to="kine" style="border:0;padding:0"><img src="img/kine-room.jpg" alt=""><figcaption>Kinésithérapie →</figcaption></button>
+    </div>
+  </div>
+</section>
+
+<!-- 3 GYM -->
+<section class="slide" data-id="gym" data-aud="mgmt inv" data-title="GYM">
+  <div class="row grow" style="gap:48px">
+    <div style="width:590px;display:flex;flex-direction:column;gap:22px">
+      <p class="k">Pôle fitness</p>
+      <h2>GYM : deux salles, deux publics</h2>
+      <p class="t">Au sein d'un espace indépendant et privé, deux salles de sport entièrement équipées : l'une dédiée aux hommes, l'autre exclusivement réservée aux femmes.</p>
+      <div class="row" style="gap:14px" data-hl="inv"><span class="tag">Deux publics servis en parallèle</span>
+        <div class="card grow"><h3 style="font-size:26px">Salle hommes</h3><p class="small">Entièrement équipée</p></div>
+        <div class="card grow"><h3 style="font-size:26px">Salle femmes</h3><p class="small">Exclusivement réservée</p></div>
+      </div>
+      <ul class="ck"><li>Repousser vos limites, vous tonifier ou entretenir votre forme</li><li>Un cadre intime, motivant et confortable</li><li>Règles d'hygiène et de sécurité affichées en salle</li></ul>
+      <p class="small" data-hl="mgmt" style="padding:8px 0"><span class="tag">Encadrement</span>Encadrement : Head Coach + 3 coachs GYM</p>
+    </div>
+    <div class="grow" style="display:grid;grid-template-columns:1.25fr 1fr;grid-template-rows:1fr 1fr 1fr;gap:14px">
+      <figure class="ph cut" style="grid-row:span 3;margin:0"><img src="img/gym-floor.jpg" alt="Plateau de musculation"><figcaption>Plateau musculation</figcaption></figure>
+      <figure class="ph cut" style="margin:0"><img src="img/gym-kettle.jpg" alt="Kettlebells"><figcaption>Poids libres</figcaption></figure>
+      <figure class="ph cut" style="margin:0"><img src="img/gym-dumbbells.jpg" alt="Haltères"><figcaption>Haltères</figcaption></figure>
+      <figure class="ph cut" style="margin:0"><img src="img/gym-row.jpg" alt="Zone cardio"><figcaption>Zone machines</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- 4 OMNISPORTS -->
+<section class="slide" data-id="omnisports" data-aud="mgmt inv spon" data-title="Salle omnisports">
+  <div class="row grow" style="gap:48px">
+    <div class="grow" style="display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1.7fr 1fr;gap:14px">
+      <figure class="ph cut" style="grid-column:span 2;margin:0"><img src="img/training-hall.jpg" alt="Salle omnisports"><figcaption>Tatamis haute densité, sacs de frappe</figcaption></figure>
+      <figure class="ph cut" style="margin:0"><img src="img/omni-steps.jpg" alt="Cours collectifs"><figcaption>Cours collectifs</figcaption></figure>
+      <figure class="ph cut" style="margin:0"><img src="img/omni-bag.jpg" alt="Sac de frappe"><figcaption>Zone combat</figcaption></figure>
+    </div>
+    <div style="width:600px;display:flex;flex-direction:column;gap:22px">
+      <p class="k">Pôle combat &amp; collectif</p>
+      <h2>Salle omnisports</h2>
+      <p class="t">Un espace moderne et entièrement sécurisé, conçu pour les disciplines de combat et animé par les cours collectifs.</p>
+      <div class="card"><h3 style="font-size:24px;margin-bottom:12px">Arts martiaux</h3><div class="chips"><span class="chip g">MMA</span><span class="chip g">Boxe</span><span class="chip g">Karaté</span></div></div>
+      <div class="card"><h3 style="font-size:24px;margin-bottom:12px">Cours collectifs</h3><div class="chips"><span class="chip">Zumba</span><span class="chip">Fitness collectif</span></div></div>
+      <ul class="ck"><li>Tatamis haute densité, sacs de frappe, protections</li><li>Débutants comme pratiquants confirmés</li><li>Coachs passionnés et qualifiés</li></ul>
+      <p class="small" data-hl="spon" style="padding:6px 0"><span class="tag">Public engagé</span>Une communauté régulière autour du combat, de la musique et du dépassement de soi.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 5 BASSINS -->
+<section class="slide" data-id="bassins" data-aud="mgmt inv" data-title="Bassins semi-olympiques">
+  <div class="hd"><div><p class="k">Pôle aquatique</p><h2>Deux bassins semi-olympiques</h2></div><p class="small" style="max-width:420px;text-align:right" data-hl="mgmt"><span class="tag">Encadrement</span>Encadrement : 4 coachs natation et des maîtres-nageurs qualifiés</p></div>
+  <div class="row grow" style="gap:24px">
+    <figure class="ph cut" style="width:720px;margin:0"><img src="img/pool-main.jpg" alt="Bassin semi-olympique"><figcaption>Bassin semi-olympique chauffé</figcaption></figure>
+    <div class="grow" style="display:flex;flex-direction:column;gap:16px">
+      <div class="row" style="gap:14px" data-hl="inv"><span class="tag">Offre rare : intimité garantie</span>
+        <div class="card grow"><h3 style="font-size:26px">Bassin hommes</h3><p class="small">Semi-olympique, moderne</p></div>
+        <div class="card grow" style="border-color:var(--gold)"><h3 style="font-size:26px">Bassin femmes</h3><p class="small">Entièrement isolé, exclusivement réservé</p></div>
+      </div>
+      <ul class="ck"><li>Bassins chauffés et parfaitement entretenus</li><li>Surveillance par des maîtres-nageurs qualifiés</li><li>Hautes normes d'hygiène et de sécurité</li></ul>
+      <div class="chips"><span class="chip">Natation sportive</span><span class="chip">Perfectionnement</span><span class="chip">Remise en forme</span><span class="chip">Bienfaits de l'eau</span></div>
+      <div class="grow" style="display:grid;grid-template-columns:1fr 1fr;gap:14px;min-height:170px">
+        <figure class="ph cut" style="margin:0"><img src="img/pool-lane.jpg" alt="Lignes d'eau"><figcaption>Lignes d'eau</figcaption></figure>
+        <figure class="ph cut" style="margin:0"><img src="img/vestiaires.jpg" alt="Vestiaires"><figcaption>Vestiaires &amp; casiers</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 KINE -->
+<section class="slide" data-id="kine" data-aud="mgmt inv" data-title="Kinésithérapie">
+  <div class="row grow" style="gap:44px">
+    <div style="width:660px;display:grid;grid-template-rows:1.5fr 1fr;grid-template-columns:1fr 1fr;gap:14px">
+      <figure class="ph cut" style="grid-column:span 2;margin:0"><img src="img/kine-room.jpg" alt="Cabinet de kinésithérapie"><figcaption>Cabinet et appareils haute performance</figcaption></figure>
+      <figure class="ph cut" style="margin:0"><img src="img/kine-equip.jpg" alt="Matériel de rééducation"><figcaption>Matériel de rééducation</figcaption></figure>
+      <figure class="ph cut" style="margin:0"><img src="img/kine-reeduc.jpg" alt="Rééducation fonctionnelle"><figcaption>Rééducation fonctionnelle</figcaption></figure>
+    </div>
+    <div class="grow" style="display:flex;flex-direction:column;gap:22px">
+      <p class="k">Pôle santé</p>
+      <h2>Kinésithérapie &amp; rééducation</h2>
+      <p class="t">Un espace dédié, doté d'équipements de dernière génération et pris en charge par des professionnels qualifiés, pour une prise en charge personnalisée.</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+        <div class="card"><h3 style="font-size:24px">Prévention</h3><p class="small">des blessures</p></div>
+        <div class="card"><h3 style="font-size:24px">Récupération</h3><p class="small">après l'effort</p></div>
+        <div class="card"><h3 style="font-size:24px">Soulagement</h3><p class="small">des douleurs musculaires et articulaires</p></div>
+        <div class="card"><h3 style="font-size:24px">Réhabilitation</h3><p class="small">physique</p></div>
+      </div>
+      <p class="small" data-hl="inv mgmt" style="padding:6px 0"><span class="tag">Service à valeur ajoutée</span>2 kinésithérapeutes. Un service santé qui prolonge la relation avec chaque adhérent au-delà de l'entraînement.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 7 ESPACES -->
+<section class="slide" data-id="espaces" data-aud="mgmt spon inv" data-title="Espaces de vie">
+  <div class="hd"><div><p class="k">Accueil, bar &amp; extérieurs</p><h2>Espaces de vie</h2></div>
+    <div class="seg" role="tablist" data-tabs="esp"><button role="tab" aria-selected="true" data-tab="acc">Accueil &amp; détente</button><button role="tab" aria-selected="false" data-tab="bar">Bar &amp; lounge</button><button role="tab" aria-selected="false" data-tab="ext">Extérieurs</button></div></div>
+  <div class="grow" style="position:relative;display:flex">
+    <div data-pane="esp:acc" class="on row grow" style="gap:24px">
+      <figure class="ph cut grow" style="margin:0"><img src="img/accueil.jpg" alt="Hall d'accueil"><figcaption>Hall et comptoir de réception</figcaption></figure>
+      <figure class="ph cut grow" style="margin:0"><img src="img/lounge.jpg" alt="Espace détente"><figcaption>Coin lounge</figcaption></figure>
+      <div style="width:400px;display:flex;flex-direction:column;gap:16px">
+        <div class="card"><h3 style="font-size:26px;margin-bottom:8px">La réception</h3><p class="small">Un comptoir au design épuré. L'équipe accueille, gère les accès et répond à toutes les questions.</p></div>
+        <div class="card"><h3 style="font-size:26px;margin-bottom:8px">L'espace détente</h3><p class="small">Assises modernes et lumière apaisante, pour patienter avant la séance, échanger entre membres ou récupérer après l'effort.</p></div>
+        <div class="card" data-hl="spon"><span class="tag">Point de contact</span><p class="small">Passage obligé de chaque adhérent et visiteur.</p></div>
+      </div>
+    </div>
+    <div data-pane="esp:bar" class="row grow" style="gap:24px">
+      <div class="grow" style="display:grid;grid-template-columns:1.3fr 1fr;grid-template-rows:1fr 1fr;gap:14px">
+        <figure class="ph cut" style="grid-row:span 2;margin:0"><img src="img/bar.jpg" alt="Bar et lounge"><figcaption>Le bar &amp; lounge</figcaption></figure>
+        <figure class="ph cut" style="margin:0"><img src="img/nutrition.jpg" alt="Compléments"><figcaption>Nutrition &amp; compléments</figcaption></figure>
+        <figure class="ph cut" style="margin:0"><img src="img/frigo.jpg" alt="Vitrine réfrigérée"><figcaption>Bar rafraîchissant</figcaption></figure>
+      </div>
+      <div style="width:430px;display:flex;flex-direction:column;gap:14px">
+        <div class="card"><h3 style="font-size:24px;margin-bottom:6px">Nutrition &amp; compléments</h3><p class="small">Une sélection haut de gamme (protéines, gainers) pour soutenir performance et musculation.</p></div>
+        <div class="card"><h3 style="font-size:24px;margin-bottom:6px">Bar rafraîchissant</h3><p class="small">Vitrine réfrigérée : eaux minérales, boissons énergisantes ou vitaminées.</p></div>
+        <div class="card"><h3 style="font-size:24px;margin-bottom:6px">Coin détente</h3><p class="small">Comptoir chaleureux et fauteuils élégants, pour recharger les batteries entre membres.</p></div>
+        <div class="card" data-hl="inv spon"><span class="tag">Revenu annexe · vitrine produit</span><p class="small">Un point de vente avant et après l'effort, idéal pour les marques nutrition et boissons.</p></div>
+      </div>
+    </div>
+    <div data-pane="esp:ext" class="row grow" style="gap:14px">
+      <figure class="ph cut grow" style="margin:0"><img src="img/terrasse.jpg" alt="Allée extérieure"><figcaption>Allée extérieure végétalisée</figcaption></figure>
+      <div style="width:560px;display:grid;grid-template-rows:1fr 1fr;gap:14px">
+        <figure class="ph cut" style="margin:0"><img src="img/exterior.jpg" alt="Cour extérieure"><figcaption>Cour et façades vitrées décorées</figcaption></figure>
+        <figure class="ph cut" style="margin:0"><img src="img/exterior-pool.jpg" alt="Abords du complexe"><figcaption>Abords du complexe</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 EQUIPE -->
+<section class="slide" data-id="equipe" data-aud="mgmt" data-title="L'équipe">
+  <div class="hd"><div><p class="k">Encadrement</p><h2>Une équipe de 17 personnes</h2></div>
+    <div class="seg" id="teamF" role="tablist" style="flex-wrap:wrap;max-width:860px;justify-content:flex-end"></div></div>
+  <div class="row" style="gap:10px;align-items:center;font:600 18px Barlow;color:var(--mute)" data-hl="mgmt"><span class="tag">Chaîne de responsabilité</span>
+    <span class="chip g">Directeur · Farouk</span>→<span class="chip" style="border-color:var(--gold)">Head Coach · Amine NEDJARI</span>→<span class="chip">GYM 3</span><span class="chip">Natation 4</span><span class="chip">Zumba 1</span><span class="chip">Crossfit 2</span><span style="margin-left:14px">+ 2 kinés · 3 à l'accueil</span>
+  </div>
+  <div id="team" class="grow" style="display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:12px;align-content:start"></div>
+  <p class="small" style="border:1px dashed #4a4a50;padding:10px 16px">Portraits officiels à intégrer : remplacez chaque monogramme par une photo de la personne (format 4:5, fond neutre, tenue AZ NRG HOUSE).</p>
+</section>
+
+<!-- 9 ABONNEMENTS -->
+<section class="slide" data-id="abonnements" data-aud="mgmt inv" data-title="Abonnements Master">
+  <div class="hd"><div><p class="k">Offres</p><h2>Formules Master, accès illimité</h2></div>
+    <div class="seg" role="tablist" id="mSeg"><button role="tab" aria-selected="true" data-m="m">Mensuelle</button><button role="tab" aria-selected="false" data-m="a">Annuelle</button></div></div>
+  <div class="row grow" style="gap:28px">
+    <div class="grow" style="display:flex;flex-direction:column;gap:14px">
+      <div style="display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:14px;padding:0 24px;font:600 18px Barlow;color:var(--mute)"><span>Formule · 7/7 jours</span><span style="text-align:right">Femme</span><span style="text-align:right">Homme</span></div>
+      <div id="mRows" style="display:flex;flex-direction:column;gap:14px"></div>
+    </div>
+    <div style="width:420px;display:flex;flex-direction:column;gap:14px">
+      <div class="card"><h3 style="font-size:24px;margin-bottom:12px">Inclus dans chaque formule</h3><ul class="ck"><li>Accès illimité 7/7 jours</li><li>Vestiaires &amp; casiers</li><li>Coaching &amp; conseils</li></ul></div>
+      <div class="card" data-hl="inv mgmt" style="border-color:var(--gold)"><span class="tag">Fidélisation</span><div class="num" style="font-size:54px">2 mois</div><p class="small">offerts en annuel : chaque formule annuelle correspond à 10 mensualités.</p></div>
+      <div class="card"><p class="small">Tarifs femmes inférieurs ou égaux aux tarifs hommes sur toutes les formules.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 PACKS -->
+<section class="slide" data-id="packs" data-aud="mgmt inv" data-title="Packs & familles">
+  <div class="hd"><div><p class="k">Offres</p><h2>Packs à la séance &amp; packs familiaux</h2></div></div>
+  <div class="row grow" style="gap:36px">
+    <div style="width:640px;display:flex;flex-direction:column;gap:14px">
+      <h3 style="font-size:26px">Packs à la séance</h3>
+      <div class="grow" id="packs" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px"></div>
+      <p class="small" data-hl="inv" style="padding:6px 0"><span class="tag">Revenu encaissé d'avance</span>Validité : le pack expire dans le mois, même sans consommation.</p>
+    </div>
+    <div class="grow" style="display:flex;flex-direction:column;gap:14px">
+      <div class="hd" style="align-items:center"><h3 style="font-size:26px">Pack familial</h3><div class="seg" role="tablist" id="fSeg"><button role="tab" aria-selected="true" data-f="0">2× / semaine</button><button role="tab" aria-selected="false" data-f="1">3× / semaine</button></div></div>
+      <div id="fam" class="card grow" style="padding:0"></div>
+      <div class="card" style="border-color:var(--gold);display:flex;gap:18px;align-items:center" data-hl="mgmt inv"><span class="tag">Acquisition familles</span><div class="num" style="font-size:52px">-50 %</div><p class="small">Offre exclusive : enfants de moins de 8 ans sur les sessions Zumba kids et Natation.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 OFFRES CIBLEES -->
+<section class="slide" data-id="offres-ciblees" data-aud="mgmt inv" data-title="Offres ciblées">
+  <div class="hd"><div><p class="k">Offres</p><h2>Offres ciblées &amp; saisonnières</h2></div></div>
+  <div class="row grow" style="gap:24px">
+    <div class="card" style="width:860px;display:flex;flex-direction:column;gap:16px" data-hl="inv"><span class="tag">Remplir les heures creuses</span>
+      <div class="row" style="align-items:center;gap:26px"><div class="num" style="font-size:96px">-30 %</div><div><h3>Crossfit matinal</h3><p class="small">De 6h00 à 9h00 du matin, sur tous les abonnements Crossfit</p></div></div>
+      <table style="width:100%;border-collapse:collapse;font-size:20px" id="cf"></table>
+    </div>
+    <div class="grow" style="display:flex;flex-direction:column;gap:24px">
+      <div class="card grow" style="display:flex;flex-direction:column;gap:10px">
+        <span class="chip" style="align-self:flex-start;font-size:15px">Saisonnier</span>
+        <div class="row" style="align-items:center;gap:20px"><div class="num" style="font-size:72px">-25 %</div><h3 style="font-size:28px">Nouveau départ</h3></div>
+        <p class="small">La rentrée sociale et scolaire : -25 % sur tous les abonnements, offre valable du 21 septembre au 21 octobre.</p>
+      </div>
+      <div class="card grow" style="display:flex;flex-direction:column;gap:10px">
+        <span class="chip" style="align-self:flex-start;font-size:15px">Familles</span>
+        <div class="row" style="align-items:center;gap:20px"><div class="num" style="font-size:72px">-50 %</div><h3 style="font-size:28px">Enfants de moins de 8 ans</h3></div>
+        <p class="small">Sur les sessions Zumba kids et Natation, dans le cadre du Pack familial.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 VISIBILITE -->
+<section class="slide" data-id="visibilite" data-aud="spon" data-title="Espaces BACKLIGHT LED">
+  <div class="row grow" style="gap:44px">
+    <div style="width:470px;display:flex;flex-direction:column;gap:20px;justify-content:center">
+      <p class="k">Sponsors &amp; annonceurs</p>
+      <h2 style="font-size:60px">Espaces publicitaires BACKLIGHT LED</h2>
+      <p class="t">Des panneaux lumineux, modernes et attractifs pour valoriser votre entreprise auprès de nos adhérents et visiteurs.</p>
+      <div class="card" data-hl="spon" style="border-color:var(--gold)"><span class="tag">Positionnement</span><p class="small" style="margin-bottom:4px">Statut proposé</p><h3 style="color:var(--gold)">Partenaire officiel</h3><p class="small" style="margin-top:6px">Associé au message « Ensemble pour une vie plus active ».</p></div>
+      <p class="small">Visuels d'emplacement : le logo et le message du partenaire remplacent le visuel AZ NRG HOUSE.</p>
+    </div>
+    <div class="grow" style="display:flex;flex-direction:column;gap:14px">
+      <figure class="ph cut grow" style="margin:0"><img id="galImg" src="img/panel-c.jpg" alt=""><figcaption id="galCap"></figcaption></figure>
+      <div id="fmts" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 13 AUDIENCE -->
+<section class="slide" data-id="audience" data-aud="spon inv" data-title="Audiences & points de contact">
+  <div class="hd"><div><p class="k">Sponsors &amp; annonceurs</p><h2>Qui vous verra, et où</h2></div><p class="small" style="max-width:380px;text-align:right">Tarifs et disponibilités des emplacements : sur demande auprès de la direction.</p></div>
+  <div class="row grow" style="gap:28px">
+    <div class="grow" style="display:flex;flex-direction:column;gap:12px">
+      <h3 style="font-size:24px">Profils présents au quotidien</h3>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px" id="prof"></div>
+    </div>
+    <div style="width:560px;display:flex;flex-direction:column;gap:12px">
+      <h3 style="font-size:24px">Points de contact</h3>
+      <div id="tp" style="display:flex;flex-direction:column;gap:8px"></div>
+      <div class="card" data-hl="spon"><span class="tag">Secteurs alignés</span><p class="small" style="margin-bottom:10px">Secteurs naturellement alignés (suggestion)</p><div class="chips"><span class="chip">Nutrition &amp; compléments</span><span class="chip">Boissons</span><span class="chip">Équipement sportif</span><span class="chip">Santé &amp; bien-être</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 14 REVENUS -->
+<section class="slide" data-id="revenus" data-aud="inv mgmt" data-title="Modèle de revenus">
+  <div class="hd"><div><p class="k">Investisseurs</p><h2>Un modèle de revenus multi-activités</h2></div></div>
+  <div class="row grow" style="gap:30px">
+    <div class="grow" id="streams" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;align-content:start"></div>
+    <div style="width:600px;display:flex;flex-direction:column;gap:12px">
+      <h3 style="font-size:24px">Échelle des prix : de la séance à l'annuel</h3>
+      <div class="card grow" id="ladder" style="display:flex;flex-direction:column;justify-content:space-between;gap:8px"></div>
+      <p class="small">Échelle logarithmique. Tarifs issus des grilles en vigueur du complexe.</p>
+    </div>
+  </div>
+  <div class="row" style="gap:10px;align-items:center;flex-wrap:wrap" data-hl="inv"><span class="tag">Actifs du site</span><span class="small" style="margin-right:6px">Actifs :</span><span class="chip">2 salles GYM</span><span class="chip">2 bassins semi-olympiques</span><span class="chip">Salle omnisports</span><span class="chip">Cabinet de kiné</span><span class="chip">Bar &amp; lounge</span><span class="chip">Accueil &amp; extérieurs</span><span class="chip">Panneaux LED</span></div>
+</section>
+
+<!-- 15 SIMULATEUR -->
+<section class="slide" data-id="simulateur" data-aud="inv" data-title="Simulateur de revenus">
+  <div class="hd"><div><p class="k">Investisseurs</p><h2>Simulateur de revenus mensuels</h2></div><button class="tb" id="simReset" style="font-size:17px">Remettre les valeurs d'exemple</button></div>
+  <div class="row grow" style="gap:36px">
+    <div class="grow card" id="sim" style="display:grid;grid-template-columns:1fr 1fr;gap:10px 30px;align-content:start"></div>
+    <div style="width:560px;display:flex;flex-direction:column;gap:16px">
+      <div class="card" style="border-color:var(--gold)"><p class="small">Revenu mensuel estimé</p><div class="num p" id="simM" style="font-size:88px">—</div><p class="small" style="margin-top:8px">Projection sur 12 mois : <b class="p" id="simY" style="color:var(--ink)"></b></p></div>
+      <div class="card"><p class="small" style="margin-bottom:10px">Répartition</p><div id="simBar" style="display:flex;height:22px;background:#222"></div><div id="simLeg" class="small" style="margin-top:10px;display:grid;gap:4px"></div></div>
+      <p class="small">Valeurs d'exemple : remplacez-les par vos effectifs réels. Calcul sur les tarifs Master mensuels et les packs à la séance, hors offres familiales, promotions, kiné, bar et sponsoring.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 16 CONTACT -->
+<section class="slide" data-id="contact" data-aud="mgmt spon inv" data-title="Prochaines étapes & contact">
+  <img src="img/hero-dark.jpg" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55">
+  <div class="row grow" style="gap:48px;position:relative">
+    <div style="width:520px;display:flex;flex-direction:column;gap:22px;justify-content:center">
+      <img src="img/logo-white.png" alt="AZ NRG HOUSE" style="width:220px">
+      <h2 style="font-size:60px">Ensemble pour une vie plus active</h2>
+      <div class="card" style="display:grid;gap:10px;font-size:19px">
+        <span><b>Téléphone / WhatsApp</b> · <a href="tel:+213550757519" style="color:var(--gold)">+213 550 75 75 19</a></span>
+        <span><b>E-mail</b> · <a href="mailto:complexe.sportif@azhotels.dz" style="color:var(--gold)">complexe.sportif@azhotels.dz</a></span>
+        <span><b>Instagram / Facebook</b> · aznrghouse</span>
+        <span><b>TikTok</b> · az.nrg.house</span>
+        <span><b>Adresse</b> · AZ NRG HOUSE, Al-Barki, Grand Oran</span>
+      </div>
+    </div>
+    <div class="grow" style="display:flex;flex-direction:column;gap:14px;justify-content:center">
+      <p class="k">Prochaines étapes proposées</p>
+      <div class="card" data-hl="mgmt"><span class="tag">Direction</span><h3 style="font-size:24px;color:var(--gold);margin-bottom:8px">Direction</h3><p class="small">Intégrer les portraits officiels de l'équipe · Réunir toutes les grilles tarifaires dans un document unique · Mettre à jour les offres saisonnières.</p></div>
+      <div class="card" data-hl="spon"><span class="tag">Sponsors</span><h3 style="font-size:24px;color:var(--org);margin-bottom:8px">Sponsors &amp; annonceurs</h3><p class="small">Visiter les emplacements BACKLIGHT LED · Choisir le format (triptyque, totem, bandeau) · Transmettre logo et message.</p></div>
+      <div class="card" data-hl="inv"><span class="tag">Investisseurs</span><h3 style="font-size:24px;color:var(--sil);margin-bottom:8px">Investisseurs</h3><p class="small">Visite du complexe · Accès aux données de fréquentation et de chiffre d'affaires · Rencontre avec la direction.</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="rel" id="rel"></div>
+</div>
+
+<aside class="drawer" id="drawer" aria-live="polite"><button class="x" id="dX" aria-label="Fermer">×</button><div id="dBody"></div></aside>
+<div class="plan" id="plan"><div class="h"><h3>Plan de la présentation</h3><button class="tb" id="planX">Fermer</button></div><div class="g" id="planG"></div></div>
+</main>
+
+<footer class="bot">
+  <button class="nav" id="prev" aria-label="Slide précédente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <span class="cnt" id="cnt">1 / 16</span>
+  <div class="prog" id="prog"></div>
+  <span class="ttl" id="ttl"></span>
+  <button class="nav" id="next" aria-label="Slide suivante"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 5l7 7-7 7"/></svg></button>
+</footer>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const fmt=n=>Math.round(n).toLocaleString('fr-FR').replace(/\s/g,' ')+' DA';
+const AUD={mgmt:['Direction','var(--gold)'],spon:['Sponsors & annonceurs','var(--org)'],inv:['Investisseurs','var(--sil)']};
+
+/* ---------- data ---------- */
+const TEAM=[
+ ['Farouk','Directeur','Direction'],['Amine NEDJARI','Head Coach','Direction'],
+ ['Mohamed BENMAAZA','Coach GYM','GYM'],['Ibtissem BERRADJA','Coach GYM','GYM'],['Hadjer DIDOUNE','Coach GYM','GYM'],
+ ['Zoheir BOUDAM','Coach natation','Natation'],['Mohamed LAAREDJ','Coach natation','Natation'],['Aya AOUALI','Coach natation','Natation'],['Hanane OUAI','Coach natation','Natation'],
+ ['Zineb KADDOUR KRIMIL','Coach Zumba','Zumba'],['Mohamed GOURARA','Coach Crossfit','Crossfit'],['Mohamed BEDIAR','Coach Crossfit','Crossfit'],
+ ['Mammari Hadj Brahim','Kinésithérapeute','Kiné'],['Mekkaoui Fatima Sanaa','Kinésithérapeute','Kiné'],
+ ['Tamer','Accueil','Accueil'],['Sidahmed','Accueil','Accueil'],['Ikram','Accueil','Accueil']];
+const MASTER={m:[['Gym / Piscine',20000,25000],['Only Gym',15000,18000],['Only Piscine',15000,15000]],
+              a:[['Gym / Piscine',200000,250000],['Only Gym',150000,180000],['Only Piscine',150000,150000]]};
+const PACKS=[['Gold',20000,'#e9c56a','10 séances + 1 Zumba offerte (femme)','10 séances + 1 Crossfit offerte (homme)'],
+             ['Silver',15000,'#c9ced6','7 séances','7 séances'],['Bronze',8000,'#c98a5a','4 séances','4 séances']];
+const FAM={h:[['Pack Family Start','3 personnes · adulte -10 %'],['Pack Family Plus','4 personnes · adulte -15 %'],['Pack Family Premium','5 personnes ou + · adulte -20 %']],
+ rows:[['Natation',[[9000,12500],[8500,12000],[8000,11000]]],['Gym',[[7200,10000],[6800,9300],[6400,8800]]],['Crossfit',[[5400,8000],[5000,7600],[4800,7200]]],['Zumba',[[4500,6300],[4200,6000],[4000,5500]]]]};
+const CF=[['Mensuel','2 fois / semaine',6000,4200],['','3 fois / semaine',9000,6300],['Trimestriel','2 fois / semaine',17000,11900],['','3 fois / semaine',25000,17500],['Annuel','2 fois / semaine',60000,42000],['','3 fois / semaine',90000,63000],['Conso libre','1 séance',2000,1400]];
+const FMTS=[['panel-c','Triptyque mural lumineux','Au-dessus des miroirs, zone machines'],['panel-a','Bandeau triptyque d\'angle','Zone musculation et poids libres'],['panel-b','Totem vertical rétroéclairé','Sur colonne, au cœur du plateau'],['panel-d','Double bandeau en mezzanine','Vue sur l\'espace cycling et cardio']];
+const PROF=[['Hommes et femmes','Espaces GYM et bassins séparés'],['Familles et enfants','Packs familiaux, Zumba kids, natation'],['Sportifs de combat','MMA, boxe, karaté'],['Nageurs','Deux bassins semi-olympiques'],['Patients et récupération','Kinésithérapie et rééducation'],['Lève-tôt','Créneau Crossfit 6h – 9h']];
+const TP=[['Salles GYM','Emplacements visualisés',1],['Accueil et hall','Passage de chaque visiteur',0],['Bar et lounge','Nutrition, boissons, détente',0],['Salle omnisports','Combat et cours collectifs',0],['Bassins','Hommes et femmes',0]];
+const STREAMS=[['Abonnements Master','Récurrent','Mensuel ou annuel, accès 7/7, trois formules'],['Packs à la séance','Encaissé d\'avance','Gold, Silver, Bronze, expiration mensuelle'],['Packs familiaux','Multi-membres','De 3 à 5 personnes ou plus, -10 % à -20 %'],['Offres créneaux et saisonnières','Remplissage','Crossfit 6h–9h à -30 %, rentrée à -25 %'],['Kinésithérapie','Santé','Prévention, récupération, rééducation'],['Bar, nutrition et compléments','Panier annexe','Protéines, gainers, boissons'],['Sponsoring BACKLIGHT LED','B2B','Statut Partenaire officiel, panneaux lumineux']];
+const LADDER=[['Séance Crossfit 6h–9h',1400],['Séance Crossfit, conso libre',2000],['Pack Bronze',8000],['Master mensuel Only Piscine',15000],['Pack Gold',20000],['Master mensuel Gym / Piscine, homme',25000],['Crossfit annuel, 3× / semaine',90000],['Master annuel Gym / Piscine, homme',250000]];
+const SIM=[['Gym / Piscine, femme',20000,40,'Master'],['Gym / Piscine, homme',25000,40,'Master'],['Only Gym, femme',15000,60,'Master'],['Only Gym, homme',18000,80,'Master'],['Only Piscine, femme',15000,30,'Master'],['Only Piscine, homme',15000,30,'Master'],['Pack Gold',20000,25,'Packs'],['Pack Silver',15000,25,'Packs'],['Pack Bronze',8000,25,'Packs']];
+const NOTES={
+ couverture:{all:'Ouvrir sur la promesse : un seul site, quatre pôles, des espaces hommes et femmes séparés.',mgmt:['Présenter le complexe comme un ensemble cohérent, pas une addition de salles.','Fixer le cadre : activités, équipe, espaces, offres.'],spon:['Une marque premium noir et or, sur un site fréquenté 7 jours sur 7.','Annoncer les panneaux BACKLIGHT LED dès l\'ouverture.'],inv:['Quatre pôles complémentaires sur un même actif immobilier.','Un positionnement rare : séparation hommes / femmes sur GYM et piscine.']},
+ complexe:{mgmt:['17 personnes identifiées, réparties en 8 fonctions.','Cliquer sur une photo pour aller au pôle concerné.'],spon:['Accès illimité 7/7 sur les formules Master : présence quotidienne des adhérents.','Plusieurs publics distincts sur un même site.'],inv:['La séparation H/F double la capacité utile sur la GYM et la natation.','Chaque pôle a sa propre offre tarifaire, donc ses propres revenus.']},
+ gym:{mgmt:['Deux salles autonomes : planning et encadrement à piloter séparément.','Head Coach + 3 coachs GYM, dont 2 coachs femmes.'],inv:['Deux publics servis en parallèle sans concurrence d\'horaires.','Le GYM est inclus dans les formules Master et les packs.']},
+ omnisports:{mgmt:['Salle polyvalente : combat le jour, cours collectifs en musique.','Coach Zumba et 2 coachs Crossfit rattachés aux activités collectives.'],spon:['Public régulier et engagé, très visible sur les réseaux sociaux.'],inv:['Une même salle sert plusieurs disciplines : bon taux d\'utilisation de l\'espace.']},
+ bassins:{mgmt:['4 coachs natation et maîtres-nageurs : sécurité et normes d\'hygiène en priorité.'],inv:['Bassin femmes entièrement isolé : un argument rare qui attire une clientèle peu servie ailleurs.','La natation est présente dans les formules Master, packs et offres familiales.']},
+ kine:{mgmt:['2 kinésithérapeutes, équipements de dernière génération.'],inv:['Service santé à forte valeur, complémentaire de l\'entraînement.','Prolonge la relation adhérent : prévention, récupération, rééducation.']},
+ espaces:{mgmt:['L\'accueil gère les accès : 3 personnes au bureau d\'accueil.'],spon:['Accueil et bar : points de contact fréquentés avant et après chaque séance.','Le bar nutrition est un lieu naturel d\'échantillonnage pour les marques.'],inv:['Le bar et la vente de compléments génèrent un panier annexe.']},
+ equipe:{mgmt:['Filtrer par pôle pour présenter chaque équipe.','Remplacer les monogrammes par les portraits officiels avant diffusion externe.']},
+ abonnements:{mgmt:['Basculer entre mensuel et annuel pour comparer.','Trois services inclus partout : accès 7/7, vestiaires, coaching.'],inv:['Annuel = 10 mensualités : 2 mois offerts, levier de fidélisation et de trésorerie.','Panier mensuel de 15 000 à 25 000 DA par adhérent Master.']},
+ packs:{mgmt:['Basculer entre 2 et 3 séances par semaine pour le Pack familial.','Gold inclut une séance Zumba (femme) ou Crossfit (homme) offerte.'],inv:['Packs payés d\'avance, expirant dans le mois même sans consommation.','Packs familiaux : plusieurs membres acquis en une seule vente.']},
+ 'offres-ciblees':{mgmt:['Le Crossfit matinal remplit le créneau 6h–9h.','Le Nouveau départ peut être reconduit à chaque rentrée.'],inv:['Prix modulés selon l\'horaire : meilleure utilisation de la capacité.','Les offres enfants et familles élargissent la base d\'adhérents.']},
+ visibilite:{spon:['Cliquer sur un format pour voir l\'emplacement.','Panneaux rétroéclairés : visibles en continu, dans un décor premium.','Statut Partenaire officiel associé au message de la marque.']},
+ audience:{spon:['Six profils distincts, du sportif de combat aux familles.','Les salles GYM ont des emplacements déjà visualisés ; les autres zones sont à étudier ensemble.'],inv:['Le sponsoring valorise l\'audience existante sans investissement lourd.']},
+ revenus:{inv:['Sept sources de revenus sur un même site.','Une échelle de prix large : de 1 400 DA la séance à 250 000 DA l\'année.'],mgmt:['Vue utile pour arbitrer les priorités commerciales.']},
+ simulateur:{inv:['Saisir le nombre d\'abonnés par formule pour estimer le revenu mensuel.','Les valeurs par défaut sont des exemples, pas des données du complexe.']},
+ contact:{mgmt:['Conclure avec les prochaines actions internes.'],spon:['Proposer une visite des emplacements.'],inv:['Proposer une visite et l\'accès aux données réelles.']}
+};
+
+/* ---------- render content ---------- */
+const filters=['Tous','Direction','GYM','Natation','Zumba','Crossfit','Kiné','Accueil'];
+const ini=n=>n.split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase();
+$('#teamF').innerHTML=filters.map((f,i)=>`<button role="tab" aria-selected="${!i}" data-tf="${f}" style="font-size:16px;padding:8px 12px;min-height:40px">${f}</button>`).join('');
+$('#team').innerHTML=TEAM.map(([n,r,p])=>`<div class="card tm" data-p="${p}" style="display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;padding:16px 8px">
+ <div style="width:76px;height:76px;border-radius:50%;border:3px solid ${p==='Direction'?'var(--gold)':'#5a5a60'};display:grid;place-items:center;font:800 32px 'Barlow Condensed';color:var(--gold);background:#0c0c0e">${ini(n)}</div>
+ <b style="font-size:16px;line-height:1.2">${n}</b><span class="small" style="font-size:15px">${r}</span><span style="font-size:13px;color:#7d7a73;border:1px dashed #4a4a50;padding:1px 8px">Photo à intégrer</span></div>`).join('');
+$('#teamF').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$('#teamF button').forEach(x=>x.setAttribute('aria-selected',x===b));const f=b.dataset.tf;$$('.tm').forEach(c=>c.style.display=(f==='Tous'||c.dataset.p===f)?'':'none')});
+
+const renderM=k=>{$('#mRows').innerHTML=MASTER[k].map(([f,w,m])=>`<div class="card" style="display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:14px;align-items:center;padding:24px">
+ <div><h3 style="font-size:34px">${f}</h3><span class="small">Illimité · 7/7 jours</span></div>
+ ${[w,m].map(v=>`<div style="text-align:right"><div class="num p" style="font-size:48px">${fmt(v)}</div>${k==='a'?`<span class="small p">soit ${fmt(v/12)} / mois</span>`:'<span class="small">par mois</span>'}</div>`).join('')}</div>`).join('')};
+renderM('m');
+$('#mSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$('#mSeg button').forEach(x=>x.setAttribute('aria-selected',x===b));renderM(b.dataset.m)});
+
+$('#packs').innerHTML=PACKS.map(([n,p,c,a,b])=>`<div class="card" style="display:flex;flex-direction:column;gap:14px;border-top:5px solid ${c}">
+ <h3 style="font-size:36px;color:${c}">${n}</h3>
+ <div><b style="font-size:18px">Piscine</b><p class="small">${a}</p></div><div><b style="font-size:18px">Gym</b><p class="small">${b}</p></div>
+ <div class="num p" style="font-size:40px;color:${c};margin-top:auto">${fmt(p)}</div></div>`).join('');
+
+const renderF=i=>{$('#fam').innerHTML=`<table style="width:100%;border-collapse:collapse;font-size:19px">
+ <tr><th style="text-align:left;padding:16px 20px;color:var(--mute);font-weight:600">Activité</th>${FAM.h.map(([n,d],j)=>`<th style="text-align:right;padding:16px 20px;vertical-align:bottom${j==1?';background:#1d1d21':''}"><div style="font:700 22px 'Barlow Condensed';text-transform:uppercase">${n.replace('Pack Family ','')}</div><div class="small" style="font-size:14px;font-weight:500">${d}</div></th>`).join('')}</tr>
+ ${FAM.rows.map(([a,v])=>`<tr style="border-top:1px solid var(--line)"><td style="padding:16px 20px;font-weight:600">${a}</td>${v.map((x,j)=>`<td class="p" style="text-align:right;padding:16px 20px;color:var(--gold);font-weight:700;font-size:22px${j==1?';background:#1d1d21':''}">${fmt(x[i])}</td>`).join('')}</tr>`).join('')}</table>`};
+renderF(0);
+$('#fSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$('#fSeg button').forEach(x=>x.setAttribute('aria-selected',x===b));renderF(+b.dataset.f)});
+
+$('#cf').innerHTML=`<tr style="color:var(--mute);font-size:17px"><th style="text-align:left;padding:8px 0;font-weight:600">Formule</th><th style="text-align:left;font-weight:600">Fréquence</th><th style="text-align:right;font-weight:600">Prix normal</th><th style="text-align:right;font-weight:600">6h – 9h</th></tr>`+
+ CF.map(([a,b,n,p])=>`<tr style="border-top:1px solid ${a?'var(--line)':'transparent'}"><td style="padding:7px 0;font-weight:700">${a}</td><td class="small" style="font-size:18px">${b}</td><td class="p" style="text-align:right;color:var(--mute);text-decoration:line-through">${fmt(n)}</td><td class="p" style="text-align:right;color:var(--gold);font-weight:700;font-size:23px">${fmt(p)}</td></tr>`).join('');
+
+$('#fmts').innerHTML=FMTS.map(([f,t,d],i)=>`<button class="fm" data-i="${i}" style="text-align:left;border:2px solid var(--line);background:var(--s1);padding:0;display:flex;flex-direction:column"><img src="img/${f}.jpg" alt=""><b style="font-size:16px;padding:8px 10px;line-height:1.25">${t}</b></button>`).join('');
+const gal=i=>{const[f,t,d]=FMTS[i];$('#galImg').src=`img/${f}.jpg`;$('#galImg').alt=t;$('#galCap').textContent=`${t} · ${d}`;$$('.fm').forEach((b,j)=>b.style.borderColor=j===i?'var(--gold)':'')};
+gal(0);$('#fmts').addEventListener('click',e=>{const b=e.target.closest('.fm');if(b)gal(+b.dataset.i)});
+
+$('#prof').innerHTML=PROF.map(([a,b])=>`<div class="card" style="padding:16px 20px"><b style="font-size:21px;display:block">${a}</b><span class="small">${b}</span></div>`).join('');
+$('#tp').innerHTML=TP.map(([a,b,v])=>`<div class="card" style="display:flex;justify-content:space-between;align-items:center;padding:12px 18px;gap:12px"><span><b style="font-size:19px">${a}</b> <span class="small" style="font-size:15px">· ${b}</span></span><span style="font:600 14px Barlow;padding:3px 10px;white-space:nowrap;${v?'background:var(--gold);color:#111':'border:1px solid #4a4a50;color:var(--mute)'}">${v?'Emplacements visualisés':'À étudier'}</span></div>`).join('');
+
+$('#streams').innerHTML=STREAMS.map(([a,t,d],i)=>`<div class="card" style="padding:16px 20px${i===6?';grid-column:span 2':''}"><div style="display:flex;justify-content:space-between;gap:6px 10px;align-items:baseline;flex-wrap:wrap"><b style="font:700 23px 'Barlow Condensed';text-transform:uppercase">${a}</b><span style="font:600 13px Barlow;color:#111;background:var(--gold);padding:2px 8px;white-space:nowrap">${t}</span></div><p class="small" style="font-size:16px;margin-top:4px">${d}</p></div>`).join('');
+const L0=Math.log(1000),L1=Math.log(300000);
+$('#ladder').innerHTML=LADDER.map(([a,v])=>`<div><div style="display:flex;justify-content:space-between;font-size:16px;gap:10px"><span>${a}</span><b class="p" style="color:var(--gold)">${fmt(v)}</b></div><div style="height:9px;background:#222;margin-top:4px"><div style="height:100%;width:${((Math.log(v)-L0)/(L1-L0)*100).toFixed(1)}%;background:linear-gradient(90deg,#8a6a12,var(--gold))"></div></div></div>`).join('');
+
+/* simulator */
+const simEl=$('#sim');
+const simRender=()=>{simEl.innerHTML=`<div class="small" style="grid-column:span 2;font-weight:600;color:var(--ink)">Abonnés Master mensuels</div>`+SIM.map(([n,p,d,g],i)=>(i===6?`<div class="small" style="grid-column:span 2;font-weight:600;color:var(--ink);margin-top:8px">Packs vendus par mois</div>`:'')+
+ `<label style="display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding:6px 0"><span><b style="font-size:17px;display:block">${n}</b><span class="small p" style="font-size:14px">${fmt(p)}</span></span>
+ <span style="display:flex;align-items:center;gap:4px"><button class="st" data-i="${i}" data-d="-5" aria-label="moins" style="width:40px;height:40px;border:1px solid var(--line);background:#0c0c0e">−</button><input type="number" min="0" step="1" value="${d}" data-i="${i}" style="width:76px;height:40px;background:#0c0c0e;border:1px solid var(--line);color:var(--ink);font:600 18px Barlow;text-align:center"><button class="st" data-i="${i}" data-d="5" aria-label="plus" style="width:40px;height:40px;border:1px solid var(--line);background:#0c0c0e">+</button></span></label>`).join('');calc()};
+const calc=()=>{let t={Master:0,Packs:0};$$('#sim input').forEach(x=>{const i=+x.dataset.i,v=Math.max(0,+x.value||0);t[SIM[i][3]]+=v*SIM[i][1]});const s=t.Master+t.Packs;
+ $('#simM').textContent=fmt(s);$('#simY').textContent=fmt(s*12);
+ const c={Master:'var(--gold)',Packs:'var(--sil)'};$('#simBar').innerHTML=Object.keys(t).map(k=>`<div style="width:${s?t[k]/s*100:0}%;background:${c[k]}"></div>`).join('');
+ $('#simLeg').innerHTML=Object.keys(t).map(k=>`<span><i style="display:inline-block;width:10px;height:10px;background:${c[k]};margin-right:8px"></i>${k==='Master'?'Abonnements Master':'Packs à la séance'} · <b class="p" style="color:var(--ink)">${fmt(t[k])}</b> (${s?Math.round(t[k]/s*100):0} %)</span>`).join('')};
+simRender();
+simEl.addEventListener('input',calc);
+simEl.addEventListener('click',e=>{const b=e.target.closest('.st');if(!b)return;e.preventDefault();const x=simEl.querySelector(`input[data-i="${b.dataset.i}"]`);x.value=Math.max(0,(+x.value||0)+ +b.dataset.d);calc()});
+$('#simReset').addEventListener('click',simRender);
+
+/* generic tabs (espaces) */
+$$('[data-tabs]').forEach(t=>t.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const g=t.dataset.tabs;
+ t.querySelectorAll('button').forEach(x=>x.setAttribute('aria-selected',x===b));$$(`[data-pane^="${g}:"]`).forEach(p=>p.classList.toggle('on',p.dataset.pane===`${g}:${b.dataset.tab}`))}));
+
+/* ---------- deck engine ---------- */
+const slides=$$('.slide'),N=slides.length;let idx=0,aud='all',focus=false,notesOpen=false,autoOpened=false;
+const rel=i=>aud==='all'||slides[i].dataset.aud.split(' ').includes(aud);
+$('#prog').innerHTML=slides.map((s,i)=>`<button aria-label="${s.dataset.title}" title="${i+1}. ${s.dataset.title}" data-i="${i}"></button>`).join('');
+const pb=$$('#prog button');
+function notes(){const id=slides[idx].dataset.id,n=NOTES[id]||{};let h;
+ if(aud==='all'){h=`<h4 style="color:var(--ink)">Points clés</h4><p class="st">Vue d'ensemble · choisissez une audience en haut pour des angles dédiés</p>`+
+   (n.all?`<ul><li style="border-color:var(--ink)">${n.all}</li></ul>`:'')+Object.keys(AUD).filter(k=>n[k]).map(k=>`<p class="st" style="margin:16px 0 8px;color:${AUD[k][1]};font-weight:700">${AUD[k][0]}</p><ul>${n[k].map(x=>`<li style="border-color:${AUD[k][1]}">${x}</li>`).join('')}</ul>`).join('');}
+ else{const r=rel(idx);h=`<h4>${AUD[aud][0]}</h4><p class="st">${slides[idx].dataset.title}${r?'':' · slide de contexte'}</p>`+(n[aud]?`<ul>${n[aud].map(x=>`<li>${x}</li>`).join('')}</ul>`:`<p class="ctx">Cette slide sert de contexte pour cette audience. Activez « Parcours ciblé » pour ne voir que les slides prioritaires.</p>`)}
+ $('#dBody').innerHTML=h}
+function go(i,dir){if(i<0||i>=N)return;const prev=idx;idx=i;
+ slides.forEach((s,j)=>{s.classList.toggle('on',j===i);s.classList.toggle('back',j<i)});
+ pb.forEach((b,j)=>{b.className=(j<i?'done ':'')+(j===i?'cur ':'')+(rel(j)?'r':'')});
+ $('#cnt').textContent=`${i+1} / ${N}`;$('#ttl').textContent=slides[i].dataset.title;
+ const r=$('#rel');if(aud!=='all'){r.textContent=rel(i)?`Prioritaire · ${AUD[aud][0]}`:`Contexte · ${AUD[aud][0]}`;r.style.opacity=rel(i)?1:.6}
+ try{history.replaceState(null,'','#'+slides[i].dataset.id)}catch(e){}
+ notes();$$('#planG button').forEach((b,j)=>b.classList.toggle('cur',j===i))}
+const step=d=>{let j=idx+d;if(focus&&aud!=='all'){while(j>=0&&j<N&&!rel(j))j+=d}if(j>=0&&j<N)go(j)};
+$('#prev').onclick=()=>step(-1);$('#next').onclick=()=>step(1);
+$('#prog').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)});
+$$('.jump').forEach(b=>b.addEventListener('click',()=>go(slides.findIndex(s=>s.dataset.id===b.dataset.to))));
+const setNotes=o=>{notesOpen=o;$('#drawer').classList.toggle('open',o);$('#notesBtn').setAttribute('aria-pressed',o);fit()};
+$('#notesBtn').onclick=()=>setNotes(!notesOpen);$('#dX').onclick=()=>setNotes(false);
+function setAud(a){aud=a;document.body.dataset.aud=a;$$('.aud button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.a===a));
+ try{localStorage.setItem('nrg-aud',a)}catch(e){}
+ if(a!=='all'&&!autoOpened){autoOpened=true;setNotes(true)}
+ if(focus&&a!=='all'&&!rel(idx)){let j=idx;while(j<N&&!rel(j))j++;if(j>=N){j=idx;while(j>=0&&!rel(j))j--}go(j)}else go(idx)}
+$$('.aud button').forEach(b=>b.onclick=()=>setAud(b.dataset.a));
+$('#focusBtn').onclick=()=>{focus=!focus;$('#focusBtn').setAttribute('aria-pressed',focus);setAud(aud)};
+/* plan */
+$('#planG').innerHTML=slides.map((s,i)=>`<button data-i="${i}"><span class="n">${i+1}</span><b>${s.dataset.title}</b><span class="dots">${s.dataset.aud.split(' ').map(a=>`<i style="background:${AUD[a][1]}" title="${AUD[a][0]}"></i>`).join('')}</span></button>`).join('');
+const setPlan=o=>$('#plan').classList.toggle('open',o);
+$('#planBtn').onclick=()=>setPlan(!$('#plan').classList.contains('open'));$('#planX').onclick=()=>setPlan(false);
+$('#planG').addEventListener('click',e=>{const b=e.target.closest('button');if(b){go(+b.dataset.i);setPlan(false)}});
+/* keys, swipe */
+document.addEventListener('keydown',e=>{if(/INPUT|TEXTAREA/.test(e.target.tagName))return;const k=e.key;
+ if(k==='ArrowRight'||k==='PageDown'||(k===' '&&e.target.tagName!=='BUTTON')){e.preventDefault();step(1)}
+ else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();step(-1)}
+ else if(k==='Home')go(0);else if(k==='End')go(N-1);
+ else if(k==='n'||k==='N')setNotes(!notesOpen);else if(k==='g'||k==='G')setPlan(!$('#plan').classList.contains('open'));
+ else if(k==='Escape'){setPlan(false);setNotes(false)}
+ else if(/^[1-4]$/.test(k))setAud(['all','mgmt','spon','inv'][+k-1])});
+let tx=null;$('#vp').addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+$('#vp').addEventListener('touchend',e=>{if(tx==null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>60&&!e.target.closest('input,.drawer'))step(d<0?1:-1);tx=null});
+/* scale */
+const vp=$('#vp'),stage=$('#stage');
+const fit=()=>{const r=vp.getBoundingClientRect(),dw=(notesOpen&&r.width>1000)?Math.min(370,r.width-24)+12:0,w=r.width-dw,s=Math.min((w-24)/1600,(r.height-24)/900);stage.style.left=(w/2)+'px';stage.style.transform=`translate(-50%,-50%) scale(${Math.max(s,.1)})`};
+const ro=new ResizeObserver(fit);ro.observe(vp);fit();
+/* start */
+const h=location.hash.slice(1),hi=slides.findIndex(s=>s.dataset.id===h);
+let sa='all';try{sa=localStorage.getItem('nrg-aud')||'all'}catch(e){}
+autoOpened=true;setAud(['all','mgmt','spon','inv'].includes(sa)?sa:'all');autoOpened=sa!=='all'?true:false;
+go(hi>=0?hi:0);
+addEventListener('hashchange',()=>{const j=slides.findIndex(s=>s.dataset.id===location.hash.slice(1));if(j>=0&&j!==idx)go(j)});
+}
+</script>
+</body>
+</html>
